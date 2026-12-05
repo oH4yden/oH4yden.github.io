@@ -1,4 +1,4 @@
-import type { AppId } from '../apps/registry'
+import type { AppId, AppLaunchOptions } from '../apps/registry'
 
 export interface ProfileImage {
   src: string
@@ -58,7 +58,7 @@ interface JourneyChapter {
   description: string
   icon: 'globe' | 'compass' | 'graduation' | 'project' | 'degree' | 'star'
   current?: boolean
-  action?: { label: string; app: AppId }
+  action?: { label: string; app: AppId; options?: AppLaunchOptions }
 }
 
 export const journey: JourneyChapter[] = [
@@ -77,7 +77,7 @@ export const journey: JourneyChapter[] = [
   {
     id: 'capstone', label: `${capstone.year} · ACCA Capstone`, title: 'My final-year capstone', icon: 'project',
     description: `I worked in a team of ${capstone.teamSize} on a collaboration platform for Australasian Computer Science capstone educators. I focused on database design, cloud infrastructure, deployment and system validation.`,
-    action: { label: 'Open Projects', app: 'projects' },
+    action: { label: 'Open Projects', app: 'projects', options: { projectId: 'acca' } },
   },
   {
     id: 'degree', label: `${education.completedYear} · Degree completion`, title: 'Finishing university', icon: 'degree',
@@ -90,14 +90,64 @@ export const journey: JourneyChapter[] = [
 ]
 
 interface Interest {
-  id: 'fitness' | 'rhythm' | 'travel' | 'technology'
+  id: string
   title: string
   description: string
+  accent: string
+  photo?: { src: string; position: string }
+  destination: { app: AppId; section?: string }
+}
+
+const interestPhotos = import.meta.glob<string>('../assets/interests/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+
+function interestPhoto(filename: string, position = '50% 50%'): Interest['photo'] {
+  const src = interestPhotos[`../assets/interests/${filename}`]
+  return src ? { src, position } : undefined
 }
 
 export const interests: Interest[] = [
-  { id: 'fitness', title: 'Gym & Fitness', description: 'I enjoy lifting weights, especially bench press, squats and deadlifts.' },
-  { id: 'rhythm', title: 'Rhythm Games', description: 'I play rhythm games, mainly maimai, and enjoy improving my scores.' },
-  { id: 'travel', title: 'Travel', description: 'I love travelling, exploring new places and trying different things.' },
-  { id: 'technology', title: 'Technology & Personal Projects', description: 'I enjoy experimenting with new technology and working on personal projects like HaydenOS.' },
+  {
+    id: 'fitness',
+    title: 'Gym & Fitness',
+    description: 'I like lifting weights, especially bench, squat and deadlift.',
+    accent: 'var(--status-dot)',
+    photo: interestPhoto('gym.webp'),
+    destination: { app: 'life' },
+  },
+  {
+    id: 'rhythm',
+    title: 'Rhythm Games',
+    description: 'I mainly play maimai and enjoy improving my scores.',
+    accent: 'var(--accent-secondary)',
+    photo: interestPhoto('maimai.webp'),
+    destination: { app: 'life' },
+  },
+  {
+    id: 'travel',
+    title: 'Travel',
+    description: 'I love travelling, exploring new places and trying different things.',
+    accent: '#ffd2a0',
+    photo: interestPhoto('travel.webp'),
+    destination: { app: 'life' },
+  },
+  {
+    id: 'technology',
+    title: 'Technology & Personal Projects',
+    description: 'I like building things, trying new tools and working on projects like HaydenOS.',
+    accent: 'var(--accent)',
+    photo: interestPhoto('technology.webp'),
+    destination: { app: 'projects' },
+  },
+  {
+    id: 'volleyball',
+    title: 'Volleyball',
+    description: 'I enjoy playing volleyball and spending time on the court.',
+    accent: 'var(--status-dot)',
+    photo: interestPhoto('volleyball.webp'),
+    destination: { app: 'life' },
+  },
 ]

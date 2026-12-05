@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { apps } from '../src/apps/registry'
+import { interests } from '../src/content/profile'
 import { activeWindow, useWindows } from '../src/state/windows'
 
 const area = { width: 1200, height: 750 }
@@ -32,6 +33,26 @@ describe('About Me', () => {
     const markup = renderToStaticMarkup(<app.component app={app} window={store().windows[0]} mobile open={() => {}} />)
 
     expect(markup).toContain('aria-orientation="horizontal"')
+  })
+
+  it('renders the configured interests as numbered launch buttons and includes only available photos', () => {
+    store().open('about', area)
+    store().selectAboutSection('interests')
+    const markup = renderToStaticMarkup(<apps.about.component app={apps.about} window={store().windows[0]}
+      mobile={false} open={() => {}} />)
+
+    expect(markup.match(/<button\b[^>]*class="about-interest-control"/g)).toHaveLength(interests.length)
+    expect([...markup.matchAll(/class="about-interest-number"[^>]*>(\d+)/g)].map(match => match[1]))
+      .toEqual(interests.map((_, index) => String(index + 1).padStart(2, '0')))
+    expect(markup).toContain('I mainly play maimai and enjoy improving my scores.')
+    expect(markup).not.toContain('Open My Life')
+    expect(markup).not.toContain('Open Projects')
+    const panels = markup.match(/<ol class="about-interests"[^>]*>.*?<\/ol>/)?.[0] ?? ''
+    expect(panels).toContain('>Volleyball</span>')
+    expect(panels).toContain('I enjoy playing volleyball and spending time on the court.')
+    expect(panels.match(/<svg\b/g)).toHaveLength(interests.length)
+    expect(panels.match(/class="[^"]*about-interest-chevron/g)).toHaveLength(interests.length)
+    expect(markup.match(/class="about-interest-photo"/g) ?? []).toHaveLength(interests.filter(interest => interest.photo).length)
   })
 
   it('remembers the selected section when restoring the same window', () => {

@@ -57,7 +57,25 @@ Edit [`src/content/profile.ts`](src/content/profile.ts) to update the biography,
 
 The Overview header is text-only by default. To add a real photograph, import a local image such as `src/assets/hayden-lau.webp` in `profile.ts` and replace the `null` avatar value with `{ src: portrait, alt: 'Hayden Lau' }`, where `portrait` is the imported image. Add `position: '50% 35%'` to shift the crop upwards. The reusable [`ProfileAvatar`](src/ui/ProfileAvatar.tsx) component reads this configuration by default.
 
-The remaining Phase 3 apps are Projects (3B), Technical Skills (3C), Résumé (3D), and Contact (3E). About Me’s links currently launch the existing Projects, Résumé and My Life windows. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for their scope.
+About Me opens Projects from Overview and Interests. The capstone links in My Journey and Education open the ACCA project directly. The remaining Phase 3 apps are Technical Skills (3C), Résumé (3D), and Contact (3E). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for their scope.
+
+### Interests photographs
+
+Copy your own static WebP photographs into `src/assets/interests/`. Use `gym.webp` for Gym & Fitness, `maimai.webp` for Rhythm Games, `travel.webp` for Travel, `technology.webp` for Technology & Personal Projects, and `volleyball.webp` for Volleyball. Each matching file is picked up automatically. Replace a photo by overwriting its file with the same name. Restart Vite after adding photos if its development server is already running.
+
+The default crop centres each photo. To adjust one crop, edit its `interestPhoto` call in [`src/content/profile.ts`](src/content/profile.ts). For example, `interestPhoto('gym.webp', '60% 35%')` shifts the focus to the right and upwards. The same entry contains its copy, accent colour and application destination. The optional `destination.section` is reserved for the dedicated hobby views.
+
+Add another interest by appending an entry with a unique `id` to `interests` in `profile.ts`. Panels are numbered in the order they appear in that list.
+
+## Projects
+
+Phase 3B adds a file-manager-style library for **ACCA Capstone Platform**, **HaydenOS**, **Movie Roll Bot**, and **Naive Bayes Text Classifier**. Open **Projects** from the desktop, dock, Go menu, mobile Home, or Welcome. Filter by category and switch between grid and list. Back to library restores the active filter and view. Minimising the window retains its current project and section.
+
+The application reads its catalog from [`src/content/projects.ts`](src/content/projects.ts). To add a project, add an entry with a unique `id`, its library metadata, and an ordered `sections` array. Each section needs a unique `id`, a visible `label`, and the content `blocks` it uses. The first section opens by default and includes the project description and optional project facts. Sections such as Methodology, Results, Features, or Demonstration can use the same text, list, facts, diagram, gallery, and link blocks. The sidebar and detail tabs derive their entries from this configuration.
+
+- Add approved images to `src/assets/projects/`, import them in the catalog, and provide each gallery item with its imported `src`, descriptive `alt`, and `caption`. The lightbox supports arrow keys and Escape.
+- To replace ACCA’s conceptual database model, import the approved ER image into `accaErImages` and remove the conceptual `diagram` block from ACCA’s Database section. Use `accaSupportingLinks` for an approved ER document or other supporting material. Update the diagram heading and caption to match the supplied asset.
+- ACCA is awaiting approved screenshots, the actual ER diagram, and any shareable links or supporting documents. The existing conceptual diagrams describe the system and data relationships at a high level.
 
 ## Checks
 

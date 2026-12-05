@@ -180,21 +180,97 @@
 .about-capstone dt { color: var(--muted); font-size: var(--text-xs); }
 .about-capstone dd { color: var(--text); font-size: var(--text-sm); font-weight: var(--weight-medium); }
 
-.about-interests li {
-  --interest-accent: var(--accent);
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding-block: var(--space-3);
-  border-bottom: var(--border);
+.about-interests {
+  --interest-rail: 22px;
+  --interest-gap: var(--space-3);
+  display: grid;
+  gap: var(--interest-gap);
 }
-.about-interests li:first-child { padding-top: 0; }
-.about-interests [data-interest=fitness] { --interest-accent: var(--status-dot); }
-.about-interests [data-interest=rhythm] { --interest-accent: var(--accent-secondary); }
-.about-interests [data-interest=travel] { --interest-accent: #ffd2a0; }
-.about-interest-art { flex: none; margin-top: 2px; color: var(--interest-accent); }
-.about-interests h2 { margin-bottom: 2px; font-size: var(--text-base); }
-.about-interests p { max-width: 64ch; font-size: .9375rem; }
+.about-interests > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--interest-rail) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 6px;
+}
+.about-interests > li:not(:first-child)::before,
+.about-interests > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc((var(--interest-rail) - 1px) / 2);
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+.about-interests > li:not(:first-child)::before { inset-block: 0 calc(50% + 10px); }
+.about-interests > li:not(:last-child)::after { inset-block: calc(50% + 10px) calc(-1 * var(--interest-gap)); }
+.about-interest-number {
+  justify-self: center;
+  color: color-mix(in srgb, var(--muted) 82%, var(--interest-accent));
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.about-interest-control {
+  --interest-fill: color-mix(in srgb, var(--panel) 98%, var(--accent));
+  --interest-media-fill: color-mix(in srgb, var(--panel) 60%, var(--base));
+  --interest-photo-width: 44%;
+  --interest-chevron-inset: var(--space-3);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--interest-photo-width);
+  align-items: center;
+  width: 100%;
+  min-height: 122px;
+  padding-block: var(--space-4);
+  overflow: hidden;
+  border: var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--interest-fill);
+  text-align: start;
+  transition: border-color .15s;
+}
+.about-interest-control:hover { border-color: var(--line-active); }
+.about-interest-control::before,
+.about-interest-photo {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: var(--interest-photo-width);
+  pointer-events: none;
+}
+.about-interest-control::before {
+  content: '';
+  background: linear-gradient(to right, var(--interest-fill), var(--interest-media-fill) 75%);
+}
+.about-interest-photo img { width: 100%; height: 100%; object-fit: cover; }
+.about-interest-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right,
+    var(--interest-fill),
+    color-mix(in srgb, var(--interest-fill) 72%, transparent) 20%,
+    #0d102230 48%,
+    #0d102242 66%,
+    #0d1022ba calc(100% - 22px),
+    #0d1022cb);
+}
+.about-interest-copy {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding-inline: var(--space-4) var(--space-2);
+}
+.about-interest-title { color: var(--text); font-size: var(--text-base); font-weight: var(--weight-semibold); line-height: 1.25; }
+.about-interest-description { color: var(--muted); font-size: var(--text-sm); line-height: 1.5; }
+.about-interest-chevron {
+  position: absolute;
+  inset-inline-end: var(--interest-chevron-inset);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: var(--text);
+}
 
 .about-app[data-compact=true] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
 .about-app[data-compact=true] .about-tabs {
@@ -226,4 +302,21 @@
 @container (max-width: 485px) {
   .about-capstone dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-tabs button svg { width: 16px; height: 16px; }
+  .about-interests { --interest-rail: 18px; --interest-gap: 10px; }
+  .about-interest-control {
+    --interest-photo-width: 26%;
+    --interest-chevron-inset: 7px;
+    min-height: 106px;
+    padding-block: var(--space-3);
+  }
+  .about-interest-copy { gap: var(--space-1); padding-inline-start: var(--space-3); }
+}
+
+@media (forced-colors: active) {
+  .about-interest-control::before, .about-interest-photo { display: none; }
+  .about-interest-control { --interest-photo-width: 36px; background: Canvas; border-color: CanvasText; }
+  .about-interests > li:not(:first-child)::before,
+  .about-interests > li:not(:last-child)::after { background: CanvasText; }
+  .about-interest-number, .about-interest-chevron { color: CanvasText; }
+  .about-interest-control:focus-visible { outline-color: Highlight; }
 }

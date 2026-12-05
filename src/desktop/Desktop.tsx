@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { appList, type AppId } from '../apps/registry'
+import { appList, type AppId, type OpenApp } from '../apps/registry'
 import { useDesktopArea } from '../hooks/useDesktopArea'
 import { useSystemMotion } from '../hooks/useSystemMotion'
 import { usePreferences } from '../state/preferences'
@@ -45,8 +45,8 @@ export function Desktop() {
       document.getElementById(target)?.focus()
     })
   }
-  const open = (id: AppId) => {
-    useWindows.getState().open(id, area)
+  const open: OpenApp = (id, options) => {
+    useWindows.getState().open(id, area, options)
     requestAnimationFrame(() => document.getElementById(`window-${id}`)?.focus())
   }
   useLayoutEffect(() => {

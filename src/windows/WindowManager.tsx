@@ -1,7 +1,7 @@
 import { Rnd } from 'react-rnd'
 import { AnimatePresence, motion, useIsPresent } from 'motion/react'
 import { Minus, Square, X, Copy, ChevronLeft } from 'lucide-react'
-import { apps, type AppId } from '../apps/registry'
+import { apps, type AppId, type OpenApp } from '../apps/registry'
 import { activeWindow, useWindows, type AppWindow } from '../state/windows'
 import { AppIcon } from '../ui/AppIcon'
 import { fit, type Area } from './geometry'
@@ -10,7 +10,7 @@ interface Props {
   area: Area
   mobile: boolean
   reducedMotion: boolean
-  open: (id: AppId) => void
+  open: OpenApp
   home: () => void
   dismiss: (id: AppId, action: 'close' | 'minimize') => void
 }

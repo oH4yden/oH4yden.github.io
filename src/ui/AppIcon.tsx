@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { AppDefinition, AppId } from '../apps/registry'
 
 const glyphs: Record<AppId, ReactNode> = {
@@ -17,9 +17,9 @@ const glyphs: Record<AppId, ReactNode> = {
     <path d="M18 16h7m-7 4h5" stroke="#695185" />
   </>,
   projects: <>
-    <path d="M3 25V7a2 2 0 0 1 2-2h7l3 3h11a2 2 0 0 1 2 2v15Z" fill="#668bd0" />
-    <path d="M5 12h23a2 2 0 0 1 2 2.25l-1.5 10A2 2 0 0 1 26.5 26H5a2 2 0 0 1-2-2.25l1.5-10A2 2 0 0 1 5 12Z" fill="#a3c4f6" />
-    <path d="m12 16-3 3 3 3m9-6 3 3-3 3m-3.5-7-2 8" stroke="#294e88" />
+    <path d="M3 25V7a2 2 0 0 1 2-2h7l3 3h11a2 2 0 0 1 2 2v15Z" fill="var(--folder-back, #668bd0)" />
+    <path d="M5 12h23a2 2 0 0 1 2 2.25l-1.5 10A2 2 0 0 1 26.5 26H5a2 2 0 0 1-2-2.25l1.5-10A2 2 0 0 1 5 12Z" fill="var(--folder-front, #a3c4f6)" />
+    <path d="m12 16-3 3 3 3m9-6 3 3-3 3m-3.5-7-2 8" stroke="var(--folder-symbol, #294e88)" />
   </>,
   life: <>
     <rect x="6" y="3" width="21" height="26" rx="2" fill="#d397b5" />
@@ -61,8 +61,14 @@ const glyphs: Record<AppId, ReactNode> = {
   </>,
 }
 
-export function AppIcon({ app, size = 38 }: { app: AppDefinition; size?: number }) {
-  return <span className="app-icon" data-app={app.id} aria-hidden="true">
+export function AppIcon({ app, size = 38, folderColor }: { app: AppDefinition; size?: number; folderColor?: string }) {
+  const folderStyle = folderColor ? {
+    '--folder-front': folderColor,
+    '--folder-back': `color-mix(in srgb, ${folderColor} 70%, #26273d)`,
+    '--folder-symbol': `color-mix(in srgb, ${folderColor} 26%, #1a1a32)`,
+  } as CSSProperties : undefined
+
+  return <span className="app-icon" data-app={app.id} aria-hidden="true" style={folderStyle}>
     <svg viewBox="0 0 32 32" width={size} height={size} fill="none" stroke="#302840"
       strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" focusable="false">
       {glyphs[app.id]}

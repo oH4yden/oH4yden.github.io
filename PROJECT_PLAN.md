@@ -39,6 +39,14 @@
 - The Sticky Note widget presents a read-only **Note to self** checklist, configured with the other widget content. My Status reflects finishing university, and System Information shows the brand, version, and development status.
 - Scrollable areas share thin, muted scrollbars. The system draws the scrollbars in high-contrast mode.
 
+## Phase 3B · Projects
+
+- Projects opens a desktop-style library with category filtering, grid and list views, and a compact launcher in narrow windows. Minimising and restoring retain the current project and section. Back to library restores the selected category and view.
+- The typed catalog in `src/content/projects.ts` provides each project’s metadata and ordered detail sections. The app in `src/apps/projects/` renders shared content blocks, interactive conceptual diagrams, and local galleries with a keyboard-accessible lightbox. New projects supply their own section labels and blocks through the catalog.
+- ACCA distinguishes the team-developed platform from Hayden’s database and cloud contributions. It includes a simplified system architecture and conceptual relational model. The About Me capstone shortcuts open this case study directly.
+- The HaydenOS case study describes the implemented browser desktop, development process, and Codex-assisted workflow. See [README.md](README.md#projects) for updating the catalog, adding approved screenshots, and replacing the conceptual ER model.
+- Movie Roll Bot documents its Discord commands, movie selection and reaction workflow. Naive Bayes Text Classifier documents the coursework methodology and validation results saved in its public notebook. Both entries use the shared catalog and link to their GitHub source.
+
 ## Architecture
 
 | Path | Responsibility |
@@ -46,11 +54,11 @@
 | `src/desktop/` | Desktop shell, home screen, menu bar, dock, widgets and startup |
 | `src/windows/` | Window frame, React Rnd integration and geometry |
 | `src/state/` | Zustand window state, stacking order and persisted preferences |
-| `src/apps/` | App registry, Welcome, Settings, About Me and portfolio placeholders |
-| `src/content/` | Portfolio copy, widget configuration and site metadata |
+| `src/apps/` | App registry, Welcome, Settings, About Me, Projects and portfolio placeholders |
+| `src/content/` | Portfolio copy, typed project catalog, widget configuration and site metadata |
 | `src/hooks/`, `src/ui/` | Clock, viewport and motion hooks, plus shared icons and branding |
 | `src/theme/`, `src/assets/` | Design tokens, Cosmic Glass palette and wallpaper, and logo and avatar artwork |
-| `tests/` | Vitest coverage for windows, About Me, preferences and startup eligibility |
+| `tests/` | Vitest coverage for windows, About Me, Projects, preferences and startup eligibility |
 
 Each registry entry defines the application identity, view, label and window constraints. To add an app, add a registry entry and a matching glyph in `AppIcon.tsx`. The dock, Go menu, and mobile grid derive their entries from the registry. See [README.md](README.md#visual-identity) for the shared visual guidelines.
 
@@ -60,11 +68,11 @@ Desktop windows retain their normal rectangles when maximised. The visible geome
 
 - The Cosmic Glass wallpaper crops around its focal point on portrait screens. Wallpaper ambience is a slow light overlay.
 - Preferences are browser-local. Browser settings that block storage leave preferences available for the current page.
-- Projects, My Life, Résumé, Terminal, Gallery and Contact still use the Phase 1 placeholder content.
+- ACCA awaits approved screenshots, the actual ER diagram, and any shareable supporting documents or links.
+- My Life, Résumé, Terminal, Gallery and Contact still use the Phase 1 placeholder content.
 
 ## Later phases · Pending review
 
-- Phase 3B · Projects and the full ACCA capstone case study.
 - Phase 3C · Technical Skills with approved experience and examples.
 - Phase 3D · Full Résumé viewer using an approved résumé.
 - Phase 3E · Contact with supplied contact details and shared profile branding.

@@ -2,6 +2,8 @@
 @import './palettes.css';
 @import './apps.css';
 @import './about.css';
+@import './projects.css';
+@import './project-gallery.css';
 
 :root {
   color-scheme: dark;
@@ -51,7 +53,7 @@ button { cursor: pointer; font-family: inherit; }
 :is(button, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 button:disabled { opacity: .48; cursor: default; }
 
-:is(.window-body, .about-scroll, .menu-panel, .shortcuts) {
+:is(.window-body, .about-scroll, .menu-panel, .shortcuts, .project-scroll, .project-sidebar) {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) transparent;
 
@@ -436,7 +438,7 @@ button:disabled { opacity: .48; cursor: default; }
 
 @media (forced-colors: active) {
   .glass-surface, .widget[data-widget='sticky-note'] { background: Canvas; border-color: CanvasText; backdrop-filter: none; }
-  :is(.window-body, .about-scroll, .menu-panel, .shortcuts) { scrollbar-width: auto; scrollbar-color: auto; }
+  :is(.window-body, .about-scroll, .menu-panel, .shortcuts, .project-scroll, .project-sidebar) { scrollbar-width: auto; scrollbar-color: auto; }
   .window-controls button::before { display: none; }
   .window-controls svg { width: 13px; height: 13px; color: ButtonText; opacity: 1; }
 }

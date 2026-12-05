@@ -1,5 +1,5 @@
-import { useId } from 'react'
-import { ChevronDown, CodeXml, Compass, Dumbbell, FolderCode, Globe2, GraduationCap, Heart, Layers3, Music2, ScrollText, Star } from 'lucide-react'
+import { useId, type CSSProperties } from 'react'
+import { ChevronDown, ChevronRight, Compass, FolderCode, Globe2, GraduationCap, Heart, Layers3, ScrollText, Star } from 'lucide-react'
 import { biography, capstone, education, interests, interestTags, journey, profile } from '../../content/profile'
 import { Availability } from '../../ui/Availability'
 import { ProfileAvatar } from '../../ui/ProfileAvatar'
@@ -54,7 +54,7 @@ export function Journey({ open }: ViewProps) {
             </summary>
             <div className="about-chapter-body">
               <p>{chapter.description}</p>
-              {action && <button className="glass-button" onClick={() => open(action.app)}>{action.label}</button>}
+              {action && <button className="glass-button" onClick={() => open(action.app, action.options)}>{action.label}</button>}
             </div>
           </details>
         </li>
@@ -87,28 +87,37 @@ export function Education({ open }: ViewProps) {
         <div><dt>Team size</dt><dd>{capstone.teamSize}</dd></div>
         <div><dt>Focus</dt><dd>{capstone.focus}</dd></div>
       </dl>
-      <button className="glass-button" onClick={() => open('projects')}><FolderCode size={16} aria-hidden="true" />Open Projects</button>
+      <button className="glass-button" onClick={() => open('projects', { projectId: 'acca' })}><FolderCode size={16} aria-hidden="true" />Open Projects</button>
     </section>
   </>
 }
 
-const interestIcons = { fitness: Dumbbell, rhythm: Music2, travel: Compass, technology: CodeXml }
-
 export function Interests({ open }: ViewProps) {
+  const group = useId()
+
   return <>
     <h1>Interests</h1>
-    <ul className="about-interests">
-      {interests.map(interest => {
-        const Artwork = interestIcons[interest.id]
-        return <li key={interest.id} data-interest={interest.id}>
-          <Artwork className="about-interest-art" size={25} strokeWidth={1.65} aria-hidden="true" />
-          <div><h2>{interest.title}</h2><p>{interest.description}</p></div>
+    <ol className="about-interests" role="list">
+      {interests.map(({ id, title, description, accent, photo, destination }, index) => {
+        const titleId = `${group}-${id}-title`
+        const descriptionId = `${group}-${id}-description`
+
+        return <li key={id} data-interest={id}>
+          <span className="about-interest-number" style={{ '--interest-accent': accent } as CSSProperties}
+            aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <button type="button" className="about-interest-control"
+            aria-labelledby={titleId} aria-describedby={descriptionId} onClick={() => open(destination.app)}>
+            {photo && <span className="about-interest-photo" aria-hidden="true">
+              <img src={photo.src} alt="" style={{ objectPosition: photo.position }} decoding="async" />
+            </span>}
+            <span className="about-interest-copy">
+              <span className="about-interest-title" id={titleId}>{title}</span>
+              <span className="about-interest-description" id={descriptionId}>{description}</span>
+            </span>
+            <ChevronRight className="about-interest-chevron" size={16} aria-hidden="true" />
+          </button>
         </li>
       })}
-    </ul>
-    <div className="about-actions">
-      <button className="glass-button primary-button" onClick={() => open('life')}><Heart size={16} aria-hidden="true" />Open My Life</button>
-      <button className="glass-button" onClick={() => open('projects')}><FolderCode size={16} aria-hidden="true" />Open Projects</button>
-    </div>
+    </ol>
   </>
 }
