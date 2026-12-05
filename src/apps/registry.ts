@@ -1,14 +1,15 @@
 import type { ComponentType } from 'react'
-import type { ProjectId } from '../content/projects'
+import type { ProjectReference } from '../content/projects'
 import type { AppWindow } from '../state/windows'
 import { Welcome } from './Welcome'
 import { MyLife, Placeholder } from './Placeholders'
 import { Settings } from './Settings'
 import { AboutMe } from './about/AboutMe'
 import { Projects } from './projects/Projects'
+import { TechnicalSkills } from './skills/TechnicalSkills'
 
-export type AppId = 'welcome' | 'about' | 'projects' | 'life' | 'resume' | 'terminal' | 'gallery' | 'contact' | 'settings'
-export interface AppLaunchOptions { projectId?: ProjectId }
+export type AppId = 'welcome' | 'about' | 'projects' | 'skills' | 'life' | 'resume' | 'terminal' | 'gallery' | 'contact' | 'settings'
+export type AppLaunchOptions = ProjectReference
 export type OpenApp = (id: AppId, options?: AppLaunchOptions) => void
 
 export interface AppProps {
@@ -34,6 +35,7 @@ export const apps: Record<AppId, AppDefinition> = {
   welcome: { id: 'welcome', name: 'Welcome', component: Welcome, width: 685, height: 454, minWidth: 390, minHeight: 310, description: 'Your starting point on HaydenOS.', shortcut: true, opensLeft: true },
   about: { id: 'about', name: 'About Me', component: AboutMe, width: 900, height: 680, minWidth: 310, minHeight: 290, description: 'Hayden’s profile, journey, education and interests.', shortcut: true },
   projects: { id: 'projects', name: 'Projects', component: Projects, width: 1020, height: 700, minWidth: 320, minHeight: 320, description: 'A home for technical projects and the stories behind them.', shortcut: true },
+  skills: { id: 'skills', name: 'Technical Skills', component: TechnicalSkills, width: 924, height: 680, minWidth: 320, minHeight: 320, description: 'Technical experience, project references, and areas to explore.', shortcut: true },
   life: { id: 'life', name: 'My Life', component: MyLife, width: 540, height: 390, minWidth: 300, minHeight: 240, description: 'The things I enjoy away from my keyboard.', shortcut: true },
   resume: { id: 'resume', name: 'Résumé', component: Placeholder, width: 530, height: 390, minWidth: 280, minHeight: 240, description: 'Education, skills, and experience will live here.' },
   terminal: { id: 'terminal', name: 'Terminal', component: Placeholder, width: 540, height: 340, minWidth: 300, minHeight: 220, description: 'A future command-line way to explore HaydenOS.' },

@@ -47,6 +47,12 @@
 - The HaydenOS case study describes the implemented browser desktop, development process, and Codex-assisted workflow. See [README.md](README.md#projects) for updating the catalog, adding approved screenshots, and replacing the conceptual ER model.
 - Movie Roll Bot documents its Discord commands, movie selection and reaction workflow. Naive Bayes Text Classifier documents the coursework methodology and validation results saved in its public notebook. Both entries use the shared catalog and link to their GitHub source.
 
+## Phase 3C · Technical Skills
+
+- Technical Skills opens from the desktop, dock, Go menu, and mobile Home. Its desktop sidebar becomes a category picker in narrow windows. The active category is stored with the open window and returns on restore.
+- [`src/content/skills.ts`](src/content/skills.ts) defines the overview and curated category rows. It distinguishes personal contributions, team technology, coursework, Codex-assisted work, and career interests. Add new skills to the corresponding `skills` list.
+- Project references reuse catalog IDs, names and folder colours. An optional section ID opens the relevant evidence in Projects. See [README.md](README.md#technical-skills) for configuration.
+
 ## Architecture
 
 | Path | Responsibility |
@@ -54,11 +60,11 @@
 | `src/desktop/` | Desktop shell, home screen, menu bar, dock, widgets and startup |
 | `src/windows/` | Window frame, React Rnd integration and geometry |
 | `src/state/` | Zustand window state, stacking order and persisted preferences |
-| `src/apps/` | App registry, Welcome, Settings, About Me, Projects and portfolio placeholders |
-| `src/content/` | Portfolio copy, typed project catalog, widget configuration and site metadata |
+| `src/apps/` | App registry, Welcome, Settings, About Me, Projects, Technical Skills and portfolio placeholders |
+| `src/content/` | Portfolio copy, typed project catalog, technical skills, widget configuration and site metadata |
 | `src/hooks/`, `src/ui/` | Clock, viewport and motion hooks, plus shared icons and branding |
 | `src/theme/`, `src/assets/` | Design tokens, Cosmic Glass palette and wallpaper, and logo and avatar artwork |
-| `tests/` | Vitest coverage for windows, About Me, Projects, preferences and startup eligibility |
+| `tests/` | Vitest coverage for windows, About Me, Projects, Technical Skills, preferences and startup eligibility |
 
 Each registry entry defines the application identity, view, label and window constraints. To add an app, add a registry entry and a matching glyph in `AppIcon.tsx`. The dock, Go menu, and mobile grid derive their entries from the registry. See [README.md](README.md#visual-identity) for the shared visual guidelines.
 
@@ -73,10 +79,9 @@ Desktop windows retain their normal rectangles when maximised. The visible geome
 
 ## Later phases · Pending review
 
-- Phase 3C · Technical Skills with approved experience and examples.
 - Phase 3D · Full Résumé viewer using an approved résumé.
 - Phase 3E · Contact with supplied contact details and shared profile branding.
-- Build personal-interest and gallery experiences using supplied records and media.
+- Phase 4 · Build personal-interest and gallery experiences using supplied records and media.
 - Add terminal commands and contact information once their scope and content are approved.
 - Consider portrait wallpaper variants and additional widgets as approved content becomes available.
 - Configure GitHub Pages publication after approval.

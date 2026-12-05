@@ -57,7 +57,7 @@ Edit [`src/content/profile.ts`](src/content/profile.ts) to update the biography,
 
 The Overview header is text-only by default. To add a real photograph, import a local image such as `src/assets/hayden-lau.webp` in `profile.ts` and replace the `null` avatar value with `{ src: portrait, alt: 'Hayden Lau' }`, where `portrait` is the imported image. Add `position: '50% 35%'` to shift the crop upwards. The reusable [`ProfileAvatar`](src/ui/ProfileAvatar.tsx) component reads this configuration by default.
 
-About Me opens Projects from Overview and Interests. The capstone links in My Journey and Education open the ACCA project directly. The remaining Phase 3 apps are Technical Skills (3C), Résumé (3D), and Contact (3E). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for their scope.
+About Me opens Projects from Overview and Interests. The capstone links in My Journey and Education open the ACCA project directly. The remaining Phase 3 apps are Résumé (3D) and Contact (3E). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for their scope.
 
 ### Interests photographs
 
@@ -76,6 +76,14 @@ The application reads its catalog from [`src/content/projects.ts`](src/content/p
 - Add approved images to `src/assets/projects/`, import them in the catalog, and provide each gallery item with its imported `src`, descriptive `alt`, and `caption`. The lightbox supports arrow keys and Escape.
 - To replace ACCA’s conceptual database model, import the approved ER image into `accaErImages` and remove the conceptual `diagram` block from ACCA’s Database section. Use `accaSupportingLinks` for an approved ER document or other supporting material. Update the diagram heading and caption to match the supplied asset.
 - ACCA is awaiting approved screenshots, the actual ER diagram, and any shareable links or supporting documents. The existing conceptual diagrams describe the system and data relationships at a high level.
+
+## Technical Skills
+
+Open **Technical Skills** from the desktop, dock, **Go** menu, or mobile Home. The app opens to Overview and remembers the selected category while minimised. Use **Up**, **Down**, **Home**, and **End** in its desktop sidebar. Narrow windows and mobile use a category picker.
+
+Edit [`src/content/skills.ts`](src/content/skills.ts) to maintain the technical profile and skill inventory. Update `skillsProfile.coreTechnologies` to change the technologies shown in Overview. Add a row to a category’s `skills` list with an `id` unique within that category, a `name`, and a description grounded in real experience. Use `context` to distinguish team contributions, coursework, personal projects, and areas to explore.
+
+Add related evidence in `projectReferences`. Each reference uses an existing `projectId` and can specify one of that project’s `sectionId` values. For example, `{ projectId: 'naive-bayes-text-classifier', sectionId: 'results' }` opens Results in Projects. The app uses the catalog’s project names and folder colours and opens the first section when the reference has only a project ID.
 
 ## Checks
 

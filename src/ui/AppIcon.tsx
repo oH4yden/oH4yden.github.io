@@ -21,6 +21,15 @@ const glyphs: Record<AppId, ReactNode> = {
     <path d="M5 12h23a2 2 0 0 1 2 2.25l-1.5 10A2 2 0 0 1 26.5 26H5a2 2 0 0 1-2-2.25l1.5-10A2 2 0 0 1 5 12Z" fill="var(--folder-front, #a3c4f6)" />
     <path d="m12 16-3 3 3 3m9-6 3 3-3 3m-3.5-7-2 8" stroke="var(--folder-symbol, #294e88)" />
   </>,
+  skills: <>
+    <path d="M7 4h17l3 3v18l-3 3H7l-2-2V6Z" fill="#a5c8c3" />
+    <path d="M5 10H2.5m2.5 6H2.5M5 22H2.5M27 10h2.5M27 16h2.5M27 22h2.5" stroke="#82a5a3" />
+    <path d="M10 10h4l2 3m-6 9h5l2-3m3-5h3v-3" stroke="#3c6165" />
+    <rect x="14" y="13" width="6" height="6" rx="1" fill="#4f777b" stroke="#3c6165" />
+    <circle cx="10" cy="10" r="1.3" fill="#ecf6ef" stroke="none" />
+    <circle cx="10" cy="22" r="1.3" fill="#ecf6ef" stroke="none" />
+    <circle cx="23" cy="10" r="1.3" fill="#ecf6ef" stroke="none" />
+  </>,
   life: <>
     <rect x="6" y="3" width="21" height="26" rx="2" fill="#d397b5" />
     <path d="M6 5a2 2 0 0 1 2-2h3v26H8a2 2 0 0 1-2-2Z" fill="#925e89" stroke="none" />

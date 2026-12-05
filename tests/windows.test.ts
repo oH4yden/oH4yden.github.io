@@ -13,7 +13,7 @@ describe('window management', () => {
     for (const app of appList) store().open(app.id, area)
     expect(store().windows.map(window => window.id)).toEqual(appList.map(app => app.id))
     store().open('welcome', area)
-    expect(store().windows).toHaveLength(9)
+    expect(store().windows).toHaveLength(appList.length)
     expect(activeWindow(store().windows)).toBe('welcome')
   })
 

@@ -312,7 +312,7 @@ export const projects = [
             items: [
               'A Cosmic Glass desktop with original application icons, a floating dock, widgets and a skippable startup animation.',
               'Draggable, resizable desktop windows with minimise, maximise and restore controls.',
-              'Welcome, About Me, Settings and the Projects library.',
+              'Welcome, About Me, Settings, the Projects library, and a Technical Skills app with references to project evidence.',
               'A mobile Home screen and an app layout that uses the available viewport.',
               'Browser-local preferences for widgets and animation, keyboard controls, support for system reduced motion and accommodations for high-contrast mode.',
             ],
@@ -443,7 +443,7 @@ export const projects = [
           {
             type: 'list',
             heading: 'Planned work',
-            items: ['Technical Skills, a résumé viewer and Contact are planned for later phases.'],
+            items: ['A résumé viewer and Contact are planned for later phases.'],
           },
         ],
       },
@@ -653,3 +653,10 @@ export const projects = [
 ] as const satisfies readonly Project[]
 
 export type ProjectId = (typeof projects)[number]['id']
+
+export type ProjectReference = {
+  [Entry in (typeof projects)[number] as Entry['id']]: {
+    projectId: Entry['id']
+    sectionId?: Entry['sections'][number]['id']
+  }
+}[ProjectId]
