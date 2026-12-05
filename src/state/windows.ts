@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import type { AboutSectionId } from '../apps/about/AboutMe'
 import type { SkillsSectionId } from '../content/skills'
 import { defaultProjectsNavigation, type ProjectsNavigation } from '../apps/projects/navigation'
+import { defaultResumeView, type ResumeView } from '../apps/resume/resumeView'
 import { apps, type AppId, type AppLaunchOptions } from '../apps/registry'
 import { center, fit, type Area, type Rect } from '../windows/geometry'
 
@@ -13,6 +14,7 @@ export interface AppWindow {
   aboutSection?: AboutSectionId
   skillsSection?: SkillsSectionId
   projects?: ProjectsNavigation
+  resume?: ResumeView
 }
 interface WindowStore {
   windows: AppWindow[]
@@ -26,6 +28,7 @@ interface WindowStore {
   selectAboutSection: (section: AboutSectionId) => void
   selectSkillsSection: (section: SkillsSectionId) => void
   updateProjects: (changes: Partial<ProjectsNavigation>) => void
+  updateResume: (changes: Partial<ResumeView>) => void
 }
 
 export const activeWindow = (windows: AppWindow[]) => windows.findLast(window => !window.minimized)?.id
@@ -52,6 +55,7 @@ export const useWindows = create<WindowStore>(set => ({
     if (id === 'about') entry.aboutSection = 'overview'
     if (id === 'skills') entry.skillsSection = 'overview'
     if (id === 'projects') entry.projects = { ...defaultProjectsNavigation, ...options }
+    if (id === 'resume') entry.resume = { ...defaultResumeView }
     return { windows: [...windows, entry] }
   }),
   focus: id => set(({ windows }) => {
@@ -72,6 +76,11 @@ export const useWindows = create<WindowStore>(set => ({
   updateProjects: changes => set(({ windows }) => ({
     windows: windows.map(window => window.id === 'projects'
       ? { ...window, projects: { ...defaultProjectsNavigation, ...window.projects, ...changes } }
+      : window),
+  })),
+  updateResume: changes => set(({ windows }) => ({
+    windows: windows.map(window => window.id === 'resume'
+      ? { ...window, resume: { ...defaultResumeView, ...window.resume, ...changes } }
       : window),
   })),
 }))

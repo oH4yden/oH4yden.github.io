@@ -53,6 +53,12 @@
 - [`src/content/skills.ts`](src/content/skills.ts) defines the overview and curated category rows. It distinguishes personal contributions, team technology, coursework, Codex-assisted work, and career interests. Add new skills to the corresponding `skills` list.
 - Project references reuse catalog IDs, names and folder colours. An optional section ID opens the relevant evidence in Projects. See [README.md](README.md#technical-skills) for configuration.
 
+## Phase 3D · Résumé
+
+- Résumé uses the existing document icon and launcher routes. It appears between Technical Skills and My Life in the desktop shortcut column.
+- The viewer loads React-PDF and the local PDF.js worker when opened, with text and annotation layers, fit-to-width zoom, and page controls for longer CVs. The open window retains page, zoom, and scroll through minimise and restore.
+- The toolbar uses the source PDF for download, native viewing, and printing. See [README.md](README.md#résumé) for replacing the document and browser fallbacks.
+
 ## Architecture
 
 | Path | Responsibility |
@@ -60,11 +66,11 @@
 | `src/desktop/` | Desktop shell, home screen, menu bar, dock, widgets and startup |
 | `src/windows/` | Window frame, React Rnd integration and geometry |
 | `src/state/` | Zustand window state, stacking order and persisted preferences |
-| `src/apps/` | App registry, Welcome, Settings, About Me, Projects, Technical Skills and portfolio placeholders |
+| `src/apps/` | App registry, Welcome, Settings, About Me, Projects, Technical Skills, Résumé and portfolio placeholders |
 | `src/content/` | Portfolio copy, typed project catalog, technical skills, widget configuration and site metadata |
 | `src/hooks/`, `src/ui/` | Clock, viewport and motion hooks, plus shared icons and branding |
 | `src/theme/`, `src/assets/` | Design tokens, Cosmic Glass palette and wallpaper, and logo and avatar artwork |
-| `tests/` | Vitest coverage for windows, About Me, Projects, Technical Skills, preferences and startup eligibility |
+| `tests/` | Vitest coverage for windows, About Me, Projects, Technical Skills, Résumé, preferences and startup eligibility |
 
 Each registry entry defines the application identity, view, label and window constraints. To add an app, add a registry entry and a matching glyph in `AppIcon.tsx`. The dock, Go menu, and mobile grid derive their entries from the registry. See [README.md](README.md#visual-identity) for the shared visual guidelines.
 
@@ -75,11 +81,10 @@ Desktop windows retain their normal rectangles when maximised. The visible geome
 - The Cosmic Glass wallpaper crops around its focal point on portrait screens. Wallpaper ambience is a slow light overlay.
 - Preferences are browser-local. Browser settings that block storage leave preferences available for the current page.
 - ACCA awaits approved screenshots, the actual ER diagram, and any shareable supporting documents or links.
-- My Life, Résumé, Terminal, Gallery and Contact still use the Phase 1 placeholder content.
+- My Life, Terminal, Gallery and Contact still use the Phase 1 placeholder content.
 
 ## Later phases · Pending review
 
-- Phase 3D · Full Résumé viewer using an approved résumé.
 - Phase 3E · Contact with supplied contact details and shared profile branding.
 - Phase 4 · Build personal-interest and gallery experiences using supplied records and media.
 - Add terminal commands and contact information once their scope and content are approved.

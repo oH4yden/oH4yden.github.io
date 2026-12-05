@@ -57,7 +57,7 @@ Edit [`src/content/profile.ts`](src/content/profile.ts) to update the biography,
 
 The Overview header is text-only by default. To add a real photograph, import a local image such as `src/assets/hayden-lau.webp` in `profile.ts` and replace the `null` avatar value with `{ src: portrait, alt: 'Hayden Lau' }`, where `portrait` is the imported image. Add `position: '50% 35%'` to shift the crop upwards. The reusable [`ProfileAvatar`](src/ui/ProfileAvatar.tsx) component reads this configuration by default.
 
-About Me opens Projects from Overview and Interests. The capstone links in My Journey and Education open the ACCA project directly. The remaining Phase 3 apps are Résumé (3D) and Contact (3E). See [PROJECT_PLAN.md](PROJECT_PLAN.md) for their scope.
+About Me opens Projects from Overview and Interests. The capstone links in My Journey and Education open the ACCA project directly. Contact (3E) is the remaining Phase 3 app. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for its scope.
 
 ### Interests photographs
 
@@ -84,6 +84,14 @@ Open **Technical Skills** from the desktop, dock, **Go** menu, or mobile Home. T
 Edit [`src/content/skills.ts`](src/content/skills.ts) to maintain the technical profile and skill inventory. Update `skillsProfile.coreTechnologies` to change the technologies shown in Overview. Add a row to a category’s `skills` list with an `id` unique within that category, a `name`, and a description grounded in real experience. Use `context` to distinguish team contributions, coursework, personal projects, and areas to explore.
 
 Add related evidence in `projectReferences`. Each reference uses an existing `projectId` and can specify one of that project’s `sectionId` values. For example, `{ projectId: 'naive-bayes-text-classifier', sectionId: 'results' }` opens Results in Projects. The app uses the catalog’s project names and folder colours and opens the first section when the reference has only a project ID.
+
+## Résumé
+
+Open **Résumé** from the desktop between Technical Skills and My Life, or from the dock, **Go** menu, mobile Home, Welcome, or About Me. The viewer loads React-PDF and its bundled PDF.js worker on demand. It renders one page at a time with selectable text and document links. The toolbar provides zoom, fit to width, and page navigation for longer documents. Minimising the window retains the current view.
+
+The toolbar downloads or opens the source PDF directly. **Print résumé** uses the native print preview in desktop Chrome with inline PDF viewing enabled. The app offers the same path in desktop Edge. On other browsers, Print opens the original so you can use the browser’s Print command. If an inline preview fails, **Open original PDF** and **Download PDF** are still available.
+
+Replace `src/assets/resume/Hayden-Lau-CV.pdf` with the approved source PDF. The app displays and downloads that file as supplied. Change the configured display and download names in [`src/content/resume.ts`](src/content/resume.ts) if needed. Review the replacement’s visible content, links, and metadata before publication.
 
 ## Checks
 

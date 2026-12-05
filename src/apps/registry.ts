@@ -7,6 +7,7 @@ import { Settings } from './Settings'
 import { AboutMe } from './about/AboutMe'
 import { Projects } from './projects/Projects'
 import { TechnicalSkills } from './skills/TechnicalSkills'
+import { Resume } from './resume/Resume'
 
 export type AppId = 'welcome' | 'about' | 'projects' | 'skills' | 'life' | 'resume' | 'terminal' | 'gallery' | 'contact' | 'settings'
 export type AppLaunchOptions = ProjectReference
@@ -36,8 +37,8 @@ export const apps: Record<AppId, AppDefinition> = {
   about: { id: 'about', name: 'About Me', component: AboutMe, width: 900, height: 680, minWidth: 310, minHeight: 290, description: 'Hayden’s profile, journey, education and interests.', shortcut: true },
   projects: { id: 'projects', name: 'Projects', component: Projects, width: 1020, height: 700, minWidth: 320, minHeight: 320, description: 'A home for technical projects and the stories behind them.', shortcut: true },
   skills: { id: 'skills', name: 'Technical Skills', component: TechnicalSkills, width: 924, height: 680, minWidth: 320, minHeight: 320, description: 'Technical experience, project references, and areas to explore.', shortcut: true },
+  resume: { id: 'resume', name: 'Résumé', component: Resume, width: 868, height: 720, minWidth: 320, minHeight: 300, description: 'Read, download, or print the original résumé PDF.', shortcut: true },
   life: { id: 'life', name: 'My Life', component: MyLife, width: 540, height: 390, minWidth: 300, minHeight: 240, description: 'The things I enjoy away from my keyboard.', shortcut: true },
-  resume: { id: 'resume', name: 'Résumé', component: Placeholder, width: 530, height: 390, minWidth: 280, minHeight: 240, description: 'Education, skills, and experience will live here.' },
   terminal: { id: 'terminal', name: 'Terminal', component: Placeholder, width: 540, height: 340, minWidth: 300, minHeight: 220, description: 'A future command-line way to explore HaydenOS.' },
   gallery: { id: 'gallery', name: 'Gallery', component: Placeholder, width: 540, height: 360, minWidth: 280, minHeight: 240, description: 'A space for photos and memories.' },
   contact: { id: 'contact', name: 'Contact', component: Placeholder, width: 480, height: 320, minWidth: 280, minHeight: 220, description: 'Ways to get in touch will appear here.' },

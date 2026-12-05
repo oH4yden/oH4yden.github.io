@@ -19,8 +19,7 @@ describe('Technical Skills', () => {
     expect(appList).toContain(apps.skills)
     const shortcutIds = appList.filter(app => app.shortcut).map(app => app.id)
     const skillsIndex = shortcutIds.indexOf('skills')
-    expect(shortcutIds.slice(skillsIndex - 1, skillsIndex + 2)).toEqual(['projects', 'skills', 'life'])
-    expect(shortcutIds).not.toContain('resume')
+    expect(shortcutIds.slice(skillsIndex - 1, skillsIndex + 3)).toEqual(['projects', 'skills', 'resume', 'life'])
     store().open('skills', area)
 
     const markup = renderSkills()
