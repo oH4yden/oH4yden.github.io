@@ -1,12 +1,14 @@
 import { create } from 'zustand'
+import type { AboutSectionId } from '../apps/about/AboutMe'
 import { apps, type AppId } from '../apps/registry'
-import { center, type Area, type Rect } from '../windows/geometry'
+import { center, fit, type Area, type Rect } from '../windows/geometry'
 
 export interface AppWindow {
   id: AppId
   rect: Rect
   minimized: boolean
   maximized: boolean
+  aboutSection?: AboutSectionId
 }
 interface WindowStore {
   windows: AppWindow[]
@@ -17,6 +19,7 @@ interface WindowStore {
   maximize: (id: AppId) => void
   move: (id: AppId, rect: Rect) => void
   showDesktop: () => void
+  selectAboutSection: (section: AboutSectionId) => void
 }
 
 export const activeWindow = (windows: AppWindow[]) => windows.findLast(window => !window.minimized)?.id
@@ -26,8 +29,16 @@ export const useWindows = create<WindowStore>(set => ({
   open: (id, area) => set(({ windows }) => {
     const existing = windows.find(window => window.id === id)
     if (existing) return { windows: [...windows.filter(window => window.id !== id), { ...existing, minimized: false }] }
-    const rect = center(apps[id], area, (windows.length % 5) * 24)
-    return { windows: [...windows, { id, rect, minimized: false, maximized: false }] }
+    const app = apps[id]
+    const rect = app.opensLeft ? fit({
+      x: Math.round(area.width * .046),
+      y: Math.round(Math.max(0, area.height - app.height) * .42),
+      width: Math.min(app.width, Math.max(app.minWidth, Math.round(area.width * .66))),
+      height: app.height,
+    }, area) : center(app, area, (windows.length % 5) * 24)
+    const entry: AppWindow = { id, rect, minimized: false, maximized: false }
+    if (id === 'about') entry.aboutSection = 'overview'
+    return { windows: [...windows, entry] }
   }),
   focus: id => set(({ windows }) => {
     const window = windows.find(window => window.id === id && !window.minimized)
@@ -38,4 +49,7 @@ export const useWindows = create<WindowStore>(set => ({
   maximize: id => set(({ windows }) => ({ windows: windows.map(window => window.id === id ? { ...window, maximized: !window.maximized } : window) })),
   move: (id, rect) => set(({ windows }) => ({ windows: windows.map(window => window.id === id ? { ...window, rect } : window) })),
   showDesktop: () => set(({ windows }) => ({ windows: windows.map(window => ({ ...window, minimized: true })) })),
+  selectAboutSection: aboutSection => set(({ windows }) => ({
+    windows: windows.map(window => window.id === 'about' ? { ...window, aboutSection } : window),
+  })),
 }))

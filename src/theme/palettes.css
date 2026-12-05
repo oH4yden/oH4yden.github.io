@@ -1,0 +1,25 @@
+:root {
+  --wallpaper: url('../assets/wallpapers/cosmic-glass.jpg');
+  --wallpaper-x: 68%;
+  --ambient-position: 72% 44%;
+  --base: #090b1b;
+  --text: #f8f4ff;
+  --muted: #c7c1df;
+  --accent: #d6beff;
+  --accent-secondary: #efafdd;
+  --accent-ink: #201332;
+  --line: #dbc8ff30;
+  --line-active: #dac2ff61;
+  --window-top: #24203aef;
+  --window-bottom: #15152aef;
+  --chrome-top: #211c36ef;
+  --chrome-bottom: #171429ef;
+  --dock-top: #29213be8;
+  --dock-bottom: #1c182ee8;
+  --widget-top: #211b35e6;
+  --widget-bottom: #18152be8;
+  --panel: #211b35;
+  --ambience: #a380ed;
+  --status-text: #dbf6e9;
+  --status-dot: #a3ecc5;
+}

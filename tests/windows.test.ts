@@ -52,4 +52,19 @@ describe('window management', () => {
     expect(fit({ x: 150, y: -30, width: 540, height: 300 }, { width: 420, height: 360 }))
       .toEqual({ x: 0, y: 0, width: 420, height: 300 })
   })
+
+  it('opens Welcome toward the shortcuts and leaves the right half available for the wallpaper', () => {
+    store().open('welcome', { width: 1400, height: 760 })
+    const { x, width } = store().windows[0].rect
+    expect(x).toBeLessThan(100)
+    expect(x + width).toBeLessThan(780)
+  })
+
+  it('keeps the initial Welcome window inside a compact workspace', () => {
+    store().open('welcome', { width: 590, height: 400 })
+    const { x, y, width, height } = store().windows[0].rect
+    expect(x + width).toBeLessThanOrEqual(590)
+    expect(y + height).toBeLessThanOrEqual(400)
+    expect(width).toBeLessThan(590)
+  })
 })
