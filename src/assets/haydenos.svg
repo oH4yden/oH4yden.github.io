@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="star" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff4ff"/>
+      <stop offset=".42" stop-color="#e7d5ff"/>
+      <stop offset="1" stop-color="#9e79fb"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#aa8cfb"/>
+      <stop offset=".5" stop-color="#f2caff"/>
+      <stop offset="1" stop-color="#ffe4ed"/>
+    </linearGradient>
+  </defs>
+  <path d="M13 31C21 18 45 10 55 14c8 3 4 11-5 20" fill="none" stroke="#a68aee" stroke-opacity=".56" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 5c1.9 17.6 7.7 23.4 25 27-17.3 3.5-23.1 9.4-25 27C29.8 41.4 24 35.5 7 32 24 28.4 29.8 22.6 32 5Z" fill="url(#star)"/>
+  <path d="M32 13v19L18 32c8.1-2.8 11.7-7.6 14-19Z" fill="#ffffff" opacity=".55"/>
+  <path d="M49 35C36 47 15 53 8 48c-6-4-1-11 6-17" fill="none" stroke="url(#orbit)" stroke-width="3.15" stroke-linecap="round"/>
+  <circle cx="53" cy="15" r="3" fill="#fff1fc"/>
+</svg>

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Orbit, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { appList, type AppId } from '../apps/registry'
 import { useClock } from '../hooks/useClock'
+import { AppIcon } from '../ui/AppIcon'
+import { Brand } from '../ui/Brand'
 
 interface Props {
   open: (id: AppId) => void
@@ -18,7 +20,7 @@ export function MenuBar({ open, home, maximize, hasActive }: Props) {
   const menus = {
     File: [{ title: 'Open Welcome', run: () => open('welcome') }],
     View: [{ title: 'Show desktop', run: home }, { title: 'Toggle maximise', run: maximize, disabled: !hasActive }],
-    Go: appList.map(app => ({ title: app.name, run: () => open(app.id) })),
+    Go: appList.map(app => ({ title: app.name, app, run: () => open(app.id) })),
     Help: [{ title: 'HaydenOS introduction', run: () => open('welcome') }],
   }
   useEffect(() => {
@@ -30,8 +32,8 @@ export function MenuBar({ open, home, maximize, hasActive }: Props) {
     return () => window.removeEventListener('pointerdown', dismiss)
   }, [selected])
 
-  return <header className="system-bar">
-    <button className="brand" onClick={home} aria-label="HaydenOS home"><Orbit size={20} /> HaydenOS</button>
+  return <header className="system-bar glass-surface">
+    <button className="brand" onClick={home} aria-label="HaydenOS home"><Brand /></button>
     <nav aria-label="System actions" ref={nav} onKeyDown={event => {
       if (event.key === 'Escape' && selected) { setSelected(''); trigger.current?.focus() }
     }}>
@@ -40,9 +42,11 @@ export function MenuBar({ open, home, maximize, hasActive }: Props) {
           trigger.current = event.currentTarget
           setSelected(selected === name ? '' : name)
         }}>{name}<ChevronDown size={10} /></button>
-        {selected === name && <div className="menu-panel">
+        {selected === name && <div className="menu-panel glass-surface">
           {actions.map(action => <button key={action.title} disabled={'disabled' in action && action.disabled}
-            onClick={() => { setSelected(''); trigger.current?.focus(); action.run() }}>{action.title}</button>)}
+            onClick={() => { setSelected(''); trigger.current?.focus(); action.run() }}>
+            {'app' in action && <AppIcon app={action.app} size={21} />}{action.title}
+          </button>)}
         </div>}
       </div>)}
     </nav>

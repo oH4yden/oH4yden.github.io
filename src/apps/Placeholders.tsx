@@ -1,10 +1,11 @@
 import { Folder } from 'lucide-react'
 import { lifeFolders } from '../content/portfolio'
+import { AppIcon } from '../ui/AppIcon'
 import type { AppProps } from './registry'
 
 export function Placeholder({ app }: AppProps) {
   return <div className="placeholder">
-    <span className="app-icon" data-tone={app.tone}><app.icon size={27} /></span>
+    <AppIcon app={app} size={27} />
     <h1>{app.name}</h1>
     <p>{app.description}</p>
   </div>
