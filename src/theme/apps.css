@@ -32,18 +32,6 @@
 .placeholder { padding: 28px var(--space-6) var(--space-4); }
 .placeholder h1 { margin-top: var(--space-2); font-size: var(--text-app); font-weight: var(--weight-semibold); }
 .placeholder p { margin-top: var(--space-1); color: var(--muted); line-height: 1.6; }
-.folder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 var(--space-6) var(--space-5); }
-.folder-grid li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 2px var(--space-2);
-  padding: var(--space-2);
-  border-bottom: var(--border);
-  font-size: var(--text-sm);
-}
-.folder-grid svg { color: var(--accent); }
-.folder-grid small { grid-column: 2; color: var(--muted); }
 
 .settings { width: min(100%, 640px); margin-inline: auto; padding: var(--space-5) clamp(16px, 5cqi, 32px); }
 .settings h1 { margin-bottom: var(--space-4); font-size: var(--text-app); font-weight: var(--weight-semibold); line-height: 1.25; }
@@ -105,7 +93,7 @@
 }
 
 @container (max-width: 440px) {
-  .placeholder, .folder-grid { padding-inline: var(--space-4); }
+  .placeholder { padding-inline: var(--space-4); }
 }
 
 @media (min-width: 721px) and (max-height: 540px) {

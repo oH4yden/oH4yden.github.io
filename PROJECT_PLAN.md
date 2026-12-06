@@ -59,6 +59,35 @@
 - The viewer loads React-PDF and the local PDF.js worker when opened, with text and annotation layers, fit-to-width zoom, and page controls for longer CVs. The open window retains page, zoom, and scroll through minimise and restore.
 - The toolbar uses the source PDF for download, native viewing, and printing. See [README.md](README.md#résumé) for replacing the document and browser fallbacks.
 
+## Phase 3E · Contact
+
+- Contact uses the existing envelope icon and opens from the dock, Go menu, and mobile Home. The address-book layout provides the approved email, GitHub and LinkedIn profiles, plus an action that opens the existing Résumé app.
+- Email supports `mailto`, clipboard copying, and manual copying if the browser blocks clipboard access. External profile links open in a separate tab with opener protection.
+- Edit `src/content/contact.ts` to set the GitHub profile, approved email, and optional LinkedIn profile URL. Unconfigured optional methods are hidden. Availability comes from the shared profile. See [README.md](README.md#contact) for editing instructions.
+
+## Phase 4A · My Life Foundation
+
+- My Life uses a photograph-led overview and a simple introductory view for each hobby. Wide desktop windows use two columns. Narrow windows and mobile use one column. The **Photo albums** action opens Gallery through the existing app registry.
+- `src/content/life.ts` defines the hobby IDs, titles, summaries and introductions. The initial hobbies share the approved About Me Interests copy, static photographs and configurable focal positions. Add future hobbies in the catalog. Each entry can share an Interest or provide its own description and optional photo. See [README.md](README.md#my-life) for editing instructions.
+- About Me passes a typed hobby ID through the existing application launcher. The window store keeps one My Life window, restores it on a deep link, and retains the current hobby and scroll position through minimise and restore. A normal launch after closing starts a new overview.
+- The site keeps loading while Résumé has no approved PDF. The viewer accepts the explicit public filename and the build excludes the draft. See [README.md](README.md#résumé) for the publication path.
+
+The introductory views are implemented. The other sections listed here remain planned.
+
+| Hobby | Planned sections |
+| --- | --- |
+| maimai | Overview, Achievements, Favourite Songs, Gameplay |
+| Volleyball | Overview, Highlights, Media |
+| Travel | Overview, Destinations, Travel Journal, Media |
+
+Use supplied data for records, achievements, journal entries, dates and captions. Add optional thumbnails to later media entries. Load local videos when requested and require a user action to start playback.
+
+## Phase 4B · Gym & Fitness
+
+- Gym & Fitness opens as a single scrollable page within My Life. It uses the existing Interests cover and configurable focal position, an updated personal introduction, and optional **Gym highlights** with the owner’s media. About Me and the My Life overview use the corrected fitness descriptions.
+- `src/content/fitness.ts` configures the introduction, shared cover, and ordered `fitnessMedia` list. Add approved local photos, videos and posters under `src/assets/life/fitness/`. Entries can include a title, description, caption and date. Photos require meaningful alt text. Missing files are skipped and the highlights section stays hidden when the collection is empty. See [README.md](README.md#gym--fitness) for configuration and format and size guidance.
+- The shared media gallery uses the existing Projects photo lightbox. Videos use an inline native player and keep their portrait or landscape aspect ratio. Selecting a video loads its file and starts playback. Playback pauses when the player closes or the app is left, minimised or closed.
+
 ## Architecture
 
 | Path | Responsibility |
@@ -66,11 +95,11 @@
 | `src/desktop/` | Desktop shell, home screen, menu bar, dock, widgets and startup |
 | `src/windows/` | Window frame, React Rnd integration and geometry |
 | `src/state/` | Zustand window state, stacking order and persisted preferences |
-| `src/apps/` | App registry, Welcome, Settings, About Me, Projects, Technical Skills, Résumé and portfolio placeholders |
-| `src/content/` | Portfolio copy, typed project catalog, technical skills, widget configuration and site metadata |
-| `src/hooks/`, `src/ui/` | Clock, viewport and motion hooks, plus shared icons and branding |
+| `src/apps/` | App registry, Welcome, Settings, About Me, Projects, Technical Skills, Résumé, Contact, My Life and portfolio placeholders |
+| `src/content/` | Portfolio copy, project, hobby and media catalogs, technical skills, public contact details, widget configuration and site metadata |
+| `src/hooks/`, `src/ui/` | Clock, viewport and motion hooks, plus shared icons, branding, photo viewer and media gallery |
 | `src/theme/`, `src/assets/` | Design tokens, Cosmic Glass palette and wallpaper, and logo and avatar artwork |
-| `tests/` | Vitest coverage for windows, About Me, Projects, Technical Skills, Résumé, preferences and startup eligibility |
+| `tests/` | Vitest coverage for windows, About Me, Projects, Technical Skills, Résumé, Contact, My Life, preferences and startup eligibility |
 
 Each registry entry defines the application identity, view, label and window constraints. To add an app, add a registry entry and a matching glyph in `AppIcon.tsx`. The dock, Go menu, and mobile grid derive their entries from the registry. See [README.md](README.md#visual-identity) for the shared visual guidelines.
 
@@ -81,12 +110,20 @@ Desktop windows retain their normal rectangles when maximised. The visible geome
 - The Cosmic Glass wallpaper crops around its focal point on portrait screens. Wallpaper ambience is a slow light overlay.
 - Preferences are browser-local. Browser settings that block storage leave preferences available for the current page.
 - ACCA awaits approved screenshots, the actual ER diagram, and any shareable supporting documents or links.
-- My Life, Terminal, Gallery and Contact still use the Phase 1 placeholder content.
+- Terminal and Gallery still use the Phase 1 placeholder content.
+- Gym & Fitness includes its introduction, cover, and approved silent lifting clips. Further gym photographs and clips can be added after review. The other hobby views have introductory copy and cover photographs.
 
 ## Later phases · Pending review
 
-- Phase 3E · Contact with supplied contact details and shared profile branding.
-- Phase 4 · Build personal-interest and gallery experiences using supplied records and media.
-- Add terminal commands and contact information once their scope and content are approved.
+- Later Phase 4 work adds detailed maimai, Volleyball, Travel and Gallery experiences as content becomes available.
+- Add terminal commands once their scope and content are approved.
 - Consider portrait wallpaper variants and additional widgets as approved content becomes available.
 - Configure GitHub Pages publication after approval.
+
+## Phase 7 · Deferred content and media review
+
+- Add further approved gym photographs and clips as available.
+- Add other personal hobby photographs and videos.
+- Add additional project screenshots.
+- Add approved ACCA diagrams and supporting materials.
+- Optimise media and review public content and privacy, including embedded metadata.

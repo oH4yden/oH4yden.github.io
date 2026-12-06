@@ -1,0 +1,169 @@
+.life-scroll {
+  height: 100%;
+  overflow: auto;
+}
+
+.life-scroll:focus-visible { outline-offset: -3px; }
+
+.life-app {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding: var(--space-5) clamp(var(--space-4), 3.5cqi, var(--space-6)) var(--space-4);
+}
+
+.life-intro h1 {
+  font-size: var(--text-app);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+}
+
+.life-intro h1:focus { outline: none; }
+
+.life-intro p {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.life-hobbies {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.life-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-align: start;
+  background: var(--glass-fill);
+  border: var(--border);
+  border-radius: var(--radius-panel);
+}
+
+.life-panel-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 13rem;
+  object-fit: cover;
+  background-color: var(--panel);
+  border-bottom: var(--border);
+}
+
+.life-panel-copy, .life-gallery {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.life-panel-copy {
+  flex: 1;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+}
+
+.life-panel:not(:has(.life-panel-photo)) .life-panel-copy { min-height: 6rem; }
+
+.life-panel-text {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.life-panel-title { font-size: var(--text-base); font-weight: var(--weight-semibold); }
+.life-panel-summary { color: var(--muted); font-size: var(--text-sm); }
+.life-panel-copy svg, .life-gallery svg { flex: none; color: var(--accent); }
+.life-panel:hover { background: var(--glass-hover); border-color: var(--line-active); }
+
+.life-gallery {
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--border);
+  border-radius: var(--radius-control);
+  text-align: start;
+}
+
+.life-gallery .life-panel-title { color: var(--accent); font-size: var(--text-sm); }
+
+.life-back {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-1);
+  margin-inline-start: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  color: var(--accent);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+}
+
+.life-back:hover, .life-gallery:hover { background: var(--glass-hover); }
+
+.life-detail-body {
+  display: grid;
+  align-items: start;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.life-detail-photo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 29rem;
+  justify-self: center;
+  object-fit: contain;
+  border: var(--border);
+  border-radius: var(--radius-panel);
+}
+
+.life-detail[data-hobby='fitness'] { max-width: 40rem; margin-inline: auto; }
+
+.fitness-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.fitness-cover {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(17.5rem, 58dvh);
+  justify-self: center;
+  object-fit: contain;
+  border: var(--border);
+  border-radius: var(--radius-panel);
+}
+
+.fitness-introduction { max-width: 57ch; }
+
+@container (min-width: 620px) {
+  .life-app[data-mobile=false] .fitness-overview:has(.fitness-cover) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 37%);
+    gap: var(--space-6);
+  }
+  .life-app[data-mobile=false] .fitness-cover { justify-self: end; }
+  .life-app[data-mobile=false] .life-hobbies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .life-app[data-mobile=false] .life-detail-body:has(.life-detail-photo) {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .life-app[data-mobile=false] .life-detail-photo { justify-self: end; }
+}
+
+@media (forced-colors: active) {
+  .life-panel, .life-panel-photo, .life-detail-photo, .life-gallery, .fitness-cover { border-color: CanvasText; }
+  .life-app button:focus-visible { outline-color: Highlight; }
+}

@@ -313,6 +313,9 @@ export const projects = [
               'A Cosmic Glass desktop with original application icons, a floating dock, widgets and a skippable startup animation.',
               'Draggable, resizable desktop windows with minimise, maximise and restore controls.',
               'Welcome, About Me, Settings, the Projects library, a Technical Skills app with project references, and a Résumé PDF viewer.',
+              'A Contact app with public contact details, copyable email and a shortcut into Résumé.',
+              'A photo-led My Life explorer with hobby introductions that About Me can open directly.',
+              'A Gym & Fitness page with a shared photo lightbox and native playback for supplied lifting clips.',
               'A mobile Home screen and an app layout that uses the available viewport.',
               'Browser-local preferences for widgets and animation, keyboard controls, support for system reduced motion and accommodations for high-contrast mode.',
             ],
@@ -443,7 +446,7 @@ export const projects = [
           {
             type: 'list',
             heading: 'Planned work',
-            items: ['Contact and expanded My Life experiences are planned for later phases.'],
+            items: ['Detailed hobby sections and Gallery experiences are planned for later phases.'],
           },
         ],
       },

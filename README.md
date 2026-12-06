@@ -57,13 +57,13 @@ Edit [`src/content/profile.ts`](src/content/profile.ts) to update the biography,
 
 The Overview header is text-only by default. To add a real photograph, import a local image such as `src/assets/hayden-lau.webp` in `profile.ts` and replace the `null` avatar value with `{ src: portrait, alt: 'Hayden Lau' }`, where `portrait` is the imported image. Add `position: '50% 35%'` to shift the crop upwards. The reusable [`ProfileAvatar`](src/ui/ProfileAvatar.tsx) component reads this configuration by default.
 
-About Me opens Projects from Overview and Interests. The capstone links in My Journey and Education open the ACCA project directly. Contact (3E) is the remaining Phase 3 app. See [PROJECT_PLAN.md](PROJECT_PLAN.md) for its scope.
+About Me opens Projects from Overview and the Technology & Personal Projects interest. The capstone links in My Journey and Education open ACCA directly. The other four Interests panels open their corresponding hobbies inside My Life.
 
 ### Interests photographs
 
 Copy your own static WebP photographs into `src/assets/interests/`. Use `gym.webp` for Gym & Fitness, `maimai.webp` for Rhythm Games, `travel.webp` for Travel, `technology.webp` for Technology & Personal Projects, and `volleyball.webp` for Volleyball. Each matching file is picked up automatically. Replace a photo by overwriting its file with the same name. Restart Vite after adding photos if its development server is already running.
 
-The default crop centres each photo. To adjust one crop, edit its `interestPhoto` call in [`src/content/profile.ts`](src/content/profile.ts). For example, `interestPhoto('gym.webp', '60% 35%')` shifts the focus to the right and upwards. The same entry contains its copy, accent colour and application destination. The optional `destination.section` is reserved for the dedicated hobby views.
+The default crop centres each photo. To adjust one crop, edit its `interestPhoto` call in [`src/content/profile.ts`](src/content/profile.ts). For example, `interestPhoto('gym.webp', '60% 35%')` shifts the focus to the right and upwards. My Life uses the same photo and focal position for its hobby cover. The interest entry also contains its copy, accent colour and destination. Use `{ app: 'life', options: { hobbyId: 'fitness' } }` to open a specific My Life hobby.
 
 Add another interest by appending an entry with a unique `id` to `interests` in `profile.ts`. Panels are numbered in the order they appear in that list.
 
@@ -91,7 +91,35 @@ Open **Résumé** from the desktop between Technical Skills and My Life, or from
 
 The toolbar downloads or opens the source PDF directly. **Print résumé** uses the native print preview in desktop Chrome with inline PDF viewing enabled. The app offers the same path in desktop Edge. On other browsers, Print opens the original so you can use the browser’s Print command. If an inline preview fails, **Open original PDF** and **Download PDF** are still available.
 
-Replace `src/assets/resume/Hayden-Lau-CV.pdf` with the approved source PDF. The app displays and downloads that file as supplied. Change the configured display and download names in [`src/content/resume.ts`](src/content/resume.ts) if needed. Review the replacement’s visible content, links, and metadata before publication.
+After approving a PDF’s visible content, links, and metadata for publication, save it as `src/assets/resume/Hayden-Lau-CV.public.pdf`. The app displays that file as supplied and downloads it as `Hayden-Lau-CV.pdf`. Update the display and download names in [`src/content/resume.ts`](src/content/resume.ts) if needed. The viewer shows an unavailable message while the approved file is absent. The draft path `src/assets/resume/Hayden-Lau-CV.pdf` is excluded from the site build and blocked by the Vite development server.
+
+## Contact
+
+Open **Contact** from the dock, **Go** menu, or mobile Home. Use the email link to open your mail client or the copy control to copy the address. If clipboard access is unavailable, Contact selects the address in a read-only field for manual copying. GitHub and LinkedIn open in new tabs. The Résumé row opens the existing HaydenOS viewer.
+
+Edit [`src/content/contact.ts`](src/content/contact.ts) to update the GitHub profile and any public contact details. Set `email` only to an address approved for publication and set `linkedinUrl` to a supplied HTTPS profile URL. Omit either field to hide its row. Edit `profile.availability` in [`src/content/profile.ts`](src/content/profile.ts) to update the shared availability text.
+
+## My Life
+
+Open **My Life** from the desktop, dock, **Go** menu, or mobile Home. The overview leads to Gym & Fitness, maimai, Volleyball, and Travel. Select **Back to My Life** from a hobby to return to the overview. Minimising keeps the current view and scroll position. Closing opens a fresh overview next time. About Me can open a hobby directly in the same window, including when it is minimised. **Photo albums** opens the existing Gallery app.
+
+Edit [`src/content/life.ts`](src/content/life.ts) to update the overview summaries. The hobby covers share photographs and focal positions with Interests in [`src/content/profile.ts`](src/content/profile.ts). The maimai, Volleyball, and Travel introductions share their Interests copy and display the full photograph. If a cover is missing, the panel still opens its hobby.
+
+Add a hobby by appending an entry to `hobbyEntries` with a unique `id`, a `name`, a short `summary` and an `overview`. Use `fromInterest` for an entry that shares an existing Interest or supply `overview: { description: '…' }` and an optional `cover` with `src`, `alt`, and `position`. The overview and internal navigation pick up its new ID automatically. If it also belongs in About Me, set the Interest’s destination options to that ID.
+
+### Gym & Fitness
+
+The Gym & Fitness page is a single scrollable view with its original cover, a personal introduction, and optional **Gym highlights**. Edit the introduction and cover alt text in [`src/content/fitness.ts`](src/content/fitness.ts). The cover file and focal position come from the Gym & Fitness entry in [`src/content/profile.ts`](src/content/profile.ts).
+
+1. Add approved photographs, lifting videos, and any video posters to `src/assets/life/fitness/`. Create the folder if it is absent. Use lowercase `.webp`, `.jpg`, `.jpeg`, `.mp4`, or `.webm` extensions.
+2. Append an entry to `fitnessMedia` in [`src/content/fitness.ts`](src/content/fitness.ts). Give it a unique `id`, a `title`, and a `file` matching the local filename. Use `type: 'photo'` with meaningful `alt` text, or `type: 'video'` with an optional `posterFile`. Set `dimensions` to the media's original `width` and `height` in pixels to place it in the matching layout. The gallery preserves the configured order within each orientation.
+3. Add `description`, `caption`, or `date` when available. Use `YYYY-MM-DD` for dates. Captions can describe the context or an achievement if you have approved the details for sharing. Entries with missing files are skipped.
+
+Select a photograph to enlarge it. Use **Escape** to close the viewer and the arrow keys to move between photos. Select **Watch** to load and play a video. The native controls support pausing, seeking, volume, and full screen where available. Playback pauses when the player is closed or My Life loses focus, changes hobby, is minimised, or is closed.
+
+For personal photos, use optimised WebP or JPEG and aim for about 200–600 KB. For video posters, aim for 80–200 KB. For short lifting clips, use H.264 MP4 with web playback enabled, keep the original orientation, and aim for about 5–25 MB per clip. Trim clips and use 720p or 1080p as appropriate. Check the combined size as the media collection grows. [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+
+Detailed maimai, Volleyball and Travel sections and the Gallery application are planned for later phases. See [PROJECT_PLAN.md](PROJECT_PLAN.md#phase-7--deferred-content-and-media-review) for deferred media work.
 
 ## Checks
 

@@ -95,7 +95,7 @@ interface Interest {
   description: string
   accent: string
   photo?: { src: string; position: string }
-  destination: { app: AppId; section?: string }
+  destination: { app: AppId; options?: AppLaunchOptions }
 }
 
 const interestPhotos = import.meta.glob<string>('../assets/interests/*.webp', {
@@ -109,14 +109,14 @@ function interestPhoto(filename: string, position = '50% 50%'): Interest['photo'
   return src ? { src, position } : undefined
 }
 
-export const interests: Interest[] = [
+export const interests: readonly Interest[] = [
   {
     id: 'fitness',
     title: 'Gym & Fitness',
-    description: 'I like lifting weights, especially bench, squat and deadlift.',
+    description: 'I enjoy lifting weights, going to the gym and challenging myself to get stronger.',
     accent: 'var(--status-dot)',
     photo: interestPhoto('gym.webp'),
-    destination: { app: 'life' },
+    destination: { app: 'life', options: { hobbyId: 'fitness' } },
   },
   {
     id: 'rhythm',
@@ -124,7 +124,7 @@ export const interests: Interest[] = [
     description: 'I mainly play maimai and enjoy improving my scores.',
     accent: 'var(--accent-secondary)',
     photo: interestPhoto('maimai.webp'),
-    destination: { app: 'life' },
+    destination: { app: 'life', options: { hobbyId: 'maimai' } },
   },
   {
     id: 'travel',
@@ -132,7 +132,7 @@ export const interests: Interest[] = [
     description: 'I love travelling, exploring new places and trying different things.',
     accent: '#ffd2a0',
     photo: interestPhoto('travel.webp'),
-    destination: { app: 'life' },
+    destination: { app: 'life', options: { hobbyId: 'travel' } },
   },
   {
     id: 'technology',
@@ -148,6 +148,6 @@ export const interests: Interest[] = [
     description: 'I enjoy playing volleyball and spending time on the court.',
     accent: 'var(--status-dot)',
     photo: interestPhoto('volleyball.webp'),
-    destination: { app: 'life' },
+    destination: { app: 'life', options: { hobbyId: 'volleyball' } },
   },
 ]

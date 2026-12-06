@@ -106,7 +106,7 @@ export function Interests({ open }: ViewProps) {
           <span className="about-interest-number" style={{ '--interest-accent': accent } as CSSProperties}
             aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <button type="button" className="about-interest-control"
-            aria-labelledby={titleId} aria-describedby={descriptionId} onClick={() => open(destination.app)}>
+            aria-labelledby={titleId} aria-describedby={descriptionId} onClick={() => open(destination.app, destination.options)}>
             {photo && <span className="about-interest-photo" aria-hidden="true">
               <img src={photo.src} alt="" style={{ objectPosition: photo.position }} decoding="async" />
             </span>}

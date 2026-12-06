@@ -92,6 +92,15 @@
   border-radius: var(--radius-control);
 }
 
+.project-gallery-image-missing {
+  display: grid;
+  min-height: 100px;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  padding: var(--space-3);
+  color: var(--muted);
+}
+
 .project-gallery-caption {
   margin-top: var(--space-2);
   color: var(--muted);
@@ -99,6 +108,13 @@
   overflow-wrap: anywhere;
 }
 
+.project-gallery-details {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: var(--space-1);
+}
+
+.project-gallery-details strong { color: var(--text); }
 .project-gallery-caption span:last-child { font-variant-numeric: tabular-nums; }
 .project-gallery-navigation { justify-content: end; }
 

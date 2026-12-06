@@ -1,0 +1,103 @@
+.contact-app {
+  max-width: 37rem;
+  margin-inline: auto;
+  padding: var(--space-5) clamp(var(--space-3), 5.5cqi, var(--space-6)) var(--space-4);
+}
+
+.contact-intro h1 {
+  font-size: var(--text-app);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+}
+
+.contact-introduction {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.contact-intro .availability { margin-top: var(--space-3); }
+
+.contact-methods {
+  margin-top: var(--space-4);
+  border-top: var(--border);
+}
+
+.contact-methods li { border-bottom: var(--border); }
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--space-2) var(--space-1);
+  text-align: start;
+  border-radius: var(--radius-control);
+}
+
+.contact-method-icon { color: var(--accent); }
+.contact-action-icon { margin-inline: var(--space-2); color: var(--muted); }
+
+.contact-method-text {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-label { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.contact-detail, .contact-address { font-size: var(--text-xs); color: var(--muted); }
+
+.contact-email {
+  align-content: center;
+  min-height: 44px;
+  border-radius: var(--radius-control);
+}
+
+.contact-address {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-copy {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  border: var(--border);
+  border-radius: var(--radius-control);
+  color: var(--accent);
+}
+
+.contact-row-action:hover, .contact-copy:hover { background: var(--glass-hover); }
+.contact-email:hover .contact-address { color: var(--text); }
+
+.contact-app :is(a, button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.contact-row-action:focus-visible { outline-offset: -2px; }
+
+.contact-copy-status, .contact-manual-copy {
+  margin-inline: 34px var(--space-1);
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+
+.contact-manual-copy {
+  width: calc(100% - 38px);
+  min-height: 44px;
+  padding: var(--space-2);
+  border: var(--border);
+  border-radius: var(--radius-control);
+}
+
+@media (forced-colors: active) {
+  .contact-intro .availability span { forced-color-adjust: none; background: CanvasText; }
+  .contact-app :is(a, button, input):focus-visible { outline-color: Highlight; }
+}

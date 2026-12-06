@@ -23,7 +23,15 @@ class PdfErrorBoundary extends Component<{ children: ReactNode; onError: () => v
 
 const PdfDocument = lazy(() => import('./ResumePdf'))
 
-export function Resume({ window: instance }: AppProps) {
+export function Resume({ window }: AppProps) {
+  if (resumeDocument) return <ResumeViewer instance={window} document={resumeDocument} />
+
+  return <div className="resume-app">
+    <p className="resume-error">The résumé PDF is currently unavailable.</p>
+  </div>
+}
+
+function ResumeViewer({ instance, document }: { instance: AppProps['window']; document: NonNullable<typeof resumeDocument> }) {
   const view = instance.resume ?? defaultResumeView
   const update = useWindows(state => state.updateResume)
   const scroller = useRef<HTMLDivElement>(null)
@@ -72,13 +80,13 @@ export function Resume({ window: instance }: AppProps) {
   function handlePrint() {
     cancelPrint.current?.()
     setPrintNote(false)
-    cancelPrint.current = printResume(resumeDocument.url, () => setPrintNote(true))
+    cancelPrint.current = printResume(document.url, () => setPrintNote(true))
   }
 
   return <div className="resume-app">
     <div className="resume-toolbar" role="group" aria-label="Résumé controls">
       <div className="resume-document-info">
-        <span className="resume-filename" title={resumeDocument.displayName}>{resumeDocument.displayName}</span>
+        <span className="resume-filename" title={document.displayName}>{document.displayName}</span>
         <div className="resume-paging">
           {count !== null && count > 1 && <button type="button" aria-label="Previous page"
             disabled={page <= 1 || failed} onClick={() => goToPage(page - 1)}><ChevronLeft size={17} aria-hidden="true" /></button>}
@@ -102,10 +110,10 @@ export function Resume({ window: instance }: AppProps) {
         <button type="button" aria-label="Print résumé" onClick={handlePrint}>
           <Printer size={17} aria-hidden="true" />
         </button>
-        <a href={resumeDocument.url} download={resumeDocument.downloadName} aria-label="Download PDF">
+        <a href={document.url} download={document.downloadName} aria-label="Download PDF">
           <Download size={17} aria-hidden="true" />
         </a>
-        <a href={resumeDocument.url} target="_blank" rel="noopener noreferrer" aria-label="Open original PDF">
+        <a href={document.url} target="_blank" rel="noopener noreferrer" aria-label="Open original PDF">
           <ExternalLink size={17} aria-hidden="true" />
         </a>
       </div>
@@ -114,7 +122,7 @@ export function Resume({ window: instance }: AppProps) {
     <div className="resume-scroll" role="region" aria-label="Résumé document" tabIndex={0} ref={scroller} onScroll={rememberScroll}>
       {failed ? <UnavailableDocument /> : <PdfErrorBoundary onError={handleError}>
         <Suspense fallback={<LoadingDocument />}>
-          <PdfDocument url={resumeDocument.url} page={page} size={size} scale={scale} loading={<LoadingDocument />}
+          <PdfDocument url={document.url} page={page} size={size} scale={scale} loading={<LoadingDocument />}
             onCount={setCount} onSize={setSize} onPage={goToPage} onRendered={restoreScroll} onError={handleError} />
         </Suspense>
       </PdfErrorBoundary>}

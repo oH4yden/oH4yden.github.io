@@ -45,6 +45,7 @@ describe('About Me', () => {
     expect([...markup.matchAll(/class="about-interest-number"[^>]*>(\d+)/g)].map(match => match[1]))
       .toEqual(interests.map((_, index) => String(index + 1).padStart(2, '0')))
     expect(markup).toContain('I mainly play maimai and enjoy improving my scores.')
+    expect(markup).toContain('I enjoy lifting weights, going to the gym and challenging myself to get stronger.')
     expect(markup).not.toContain('Open My Life')
     expect(markup).not.toContain('Open Projects')
     const panels = markup.match(/<ol class="about-interests"[^>]*>.*?<\/ol>/)?.[0] ?? ''

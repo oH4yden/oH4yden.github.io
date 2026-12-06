@@ -1,25 +1,55 @@
 import { renderToStaticMarkup } from 'react-dom/server'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { appList, apps } from '../src/apps/registry'
 import { fitResumeWidth, resumeDeviceScale, stepResumeZoom } from '../src/apps/resume/resumeView'
 import { useWindows } from '../src/state/windows'
 
 const area = { width: 1350, height: 850 }
 const store = useWindows.getState
+const approvedDocument = {
+  url: '/approved-resume.pdf',
+  displayName: 'Hayden-Lau-CV.pdf',
+  downloadName: 'Hayden-Lau-CV.pdf',
+}
+const documentSource = vi.hoisted(() => ({ current: undefined as typeof approvedDocument | undefined }))
+
+vi.mock('../src/content/resume', () => ({
+  get resumeDocument() { return documentSource.current },
+}))
+
+function openResume() {
+  store().open('resume', area)
+  const app = apps.resume
+  return renderToStaticMarkup(<app.component app={app} window={store().windows[0]} mobile={false} open={() => {}} />)
+}
 
 describe('Résumé', () => {
-  beforeEach(() => useWindows.setState({ windows: [] }))
+  beforeEach(() => {
+    useWindows.setState({ windows: [] })
+    documentSource.current = undefined
+  })
 
-  it('opens the viewer and places the original app between Technical Skills and My Life', () => {
+  it('places the app between Technical Skills and My Life', () => {
     expect(appList.filter(app => app.shortcut).map(app => app.id)).toEqual([
       'welcome', 'about', 'projects', 'skills', 'resume', 'life',
     ])
-    store().open('resume', area)
-    const app = apps.resume
-    const markup = renderToStaticMarkup(<app.component app={app} window={store().windows[0]} mobile={false} open={() => {}} />)
+  })
+
+  it('shows an unavailable message without PDF controls when there is no approved document', () => {
+    const markup = openResume()
+
+    expect(markup).toContain('The résumé PDF is currently unavailable.')
+    expect(markup).not.toContain('class="resume-toolbar"')
+    expect(markup).not.toContain('<a ')
+    expect(markup).not.toContain('<button ')
+  })
+
+  it('opens the viewer when an approved document is available', () => {
+    documentSource.current = approvedDocument
+    const markup = openResume()
 
     expect(markup).toContain('class="resume-toolbar"')
-    expect(markup).toContain('download="Hayden-Lau-CV.pdf"')
+    expect(markup).toContain('href="/approved-resume.pdf" download="Hayden-Lau-CV.pdf"')
     expect(markup).toContain('aria-label="Open original PDF"')
     expect(markup).toContain('class="resume-loading"')
   })
